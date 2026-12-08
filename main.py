@@ -2,8 +2,35 @@ from fastapi import FastAPI, HTTPException
 
 app=FastAPI()
 
-TRENINZI=[{"id": 1, "datum":"2026-12-01", "vjezba":"cucanj", "serije":4},
-        {"id": 2, "datum":"2026-12-03", "vjezba":"mrtvo dizanje", "serije":3}]
+TRENINZI = [
+    {"id": 1,  "datum": "2026-09-15", "vjezba": "cucanj",              "skupina": "noge",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 40},
+    {"id": 2,  "datum": "2026-09-15", "vjezba": "potisak s klupe",     "skupina": "prsa",   "serije": 3, "ponavljanja": 10, "tezina_kg": 25},
+    {"id": 3,  "datum": "2026-09-18", "vjezba": "mrtvo dizanje",       "skupina": "leda",   "serije": 3, "ponavljanja": 5,  "tezina_kg": 60},
+    {"id": 4,  "datum": "2026-09-18", "vjezba": "veslanje",            "skupina": "leda",   "serije": 3, "ponavljanja": 10, "tezina_kg": 30},
+    {"id": 5,  "datum": "2026-09-22", "vjezba": "cucanj",              "skupina": "noge",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 42.5},
+    {"id": 6,  "datum": "2026-09-25", "vjezba": "potisak iznad glave", "skupina": "ramena", "serije": 3, "ponavljanja": 10, "tezina_kg": 20},
+    {"id": 7,  "datum": "2026-09-25", "vjezba": "zgibovi",             "skupina": "leda",   "serije": 3, "ponavljanja": 6,  "tezina_kg": 0},
+    {"id": 8,  "datum": "2026-10-02", "vjezba": "cucanj",              "skupina": "noge",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 45},
+    {"id": 9,  "datum": "2026-10-02", "vjezba": "potisak s klupe",     "skupina": "prsa",   "serije": 3, "ponavljanja": 10, "tezina_kg": 27.5},
+    {"id": 10, "datum": "2026-10-06", "vjezba": "mrtvo dizanje",       "skupina": "leda",   "serije": 3, "ponavljanja": 5,  "tezina_kg": 65},
+    {"id": 11, "datum": "2026-10-09", "vjezba": "veslanje",            "skupina": "leda",   "serije": 3, "ponavljanja": 10, "tezina_kg": 32.5},
+    {"id": 12, "datum": "2026-10-09", "vjezba": "zgibovi",             "skupina": "leda",   "serije": 3, "ponavljanja": 7,  "tezina_kg": 0},
+    {"id": 13, "datum": "2026-10-16", "vjezba": "cucanj",              "skupina": "noge",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 47.5},
+    {"id": 14, "datum": "2026-10-20", "vjezba": "potisak s klupe",     "skupina": "prsa",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 30},
+    {"id": 15, "datum": "2026-10-23", "vjezba": "mrtvo dizanje",       "skupina": "leda",   "serije": 3, "ponavljanja": 5,  "tezina_kg": 70},
+    {"id": 16, "datum": "2026-10-30", "vjezba": "potisak iznad glave", "skupina": "ramena", "serije": 3, "ponavljanja": 10, "tezina_kg": 22.5},
+    {"id": 17, "datum": "2026-11-03", "vjezba": "cucanj",              "skupina": "noge",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 50},
+    {"id": 18, "datum": "2026-11-06", "vjezba": "veslanje",            "skupina": "leda",   "serije": 3, "ponavljanja": 10, "tezina_kg": 35},
+    {"id": 19, "datum": "2026-11-06", "vjezba": "zgibovi",             "skupina": "leda",   "serije": 4, "ponavljanja": 6,  "tezina_kg": 0},
+    {"id": 20, "datum": "2026-11-13", "vjezba": "potisak s klupe",     "skupina": "prsa",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 32.5},
+    {"id": 21, "datum": "2026-11-17", "vjezba": "mrtvo dizanje",       "skupina": "leda",   "serije": 3, "ponavljanja": 5,  "tezina_kg": 75},
+    {"id": 22, "datum": "2026-11-20", "vjezba": "cucanj",              "skupina": "noge",   "serije": 5, "ponavljanja": 5,  "tezina_kg": 55},
+    {"id": 23, "datum": "2026-11-27", "vjezba": "potisak iznad glave", "skupina": "ramena", "serije": 3, "ponavljanja": 10, "tezina_kg": 25},
+    {"id": 24, "datum": "2026-12-01", "vjezba": "cucanj",              "skupina": "noge",   "serije": 5, "ponavljanja": 5,  "tezina_kg": 57.5},
+    {"id": 25, "datum": "2026-12-01", "vjezba": "potisak s klupe",     "skupina": "prsa",   "serije": 4, "ponavljanja": 8,  "tezina_kg": 35},
+    {"id": 26, "datum": "2026-12-04", "vjezba": "mrtvo dizanje",       "skupina": "leda",   "serije": 3, "ponavljanja": 5,  "tezina_kg": 80},
+    {"id": 27, "datum": "2026-12-04", "vjezba": "veslanje",            "skupina": "leda",   "serije": 3, "ponavljanja": 10, "tezina_kg": 37.5},
+]
 
 
 
