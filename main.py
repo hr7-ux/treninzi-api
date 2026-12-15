@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 app=FastAPI()
 
@@ -42,11 +42,12 @@ def dohvati_jedan(id: int):
             return trening
     raise HTTPException(status_code=404, detail="Trening ne postoji")
 
-@app.get("/treninzi")
-def dohvati_treninge(vjezba:str|None=None,
-                     skupina:str|None=None,
-                     od:str|None=None,
-                     do:str|None=None,):
+@app.get("/treninzi", operation_id="dohvati_treninge",
+         summary="Dohvati treninge iz dnevnika. Svi filtri su opcionalni — bez njih vraća sve")
+def dohvati_treninge(vjezba: str | None = Query(None, description="Naziv vjezbe, npr. 'cucanj'"),
+                     skupina: str | None = Query(None, description="Naziv skupine, npr. 'noge'"),
+                     od:str|None=Query(None,description="npr '2026-10-01', granica je uključena"),
+                     do:str|None=Query(None, description="npr '2026-10-31', granica je uključena")):
 
     rezultat = []
     for stavka in TRENINZI:
@@ -60,5 +61,34 @@ def dohvati_treninge(vjezba:str|None=None,
           continue
        rezultat.append(stavka)
     return rezultat
+@app.get("/statistika", operation_id="dohvati_statistiku",
+         summary="Sazeta statistika treninga u razdoblju. Granice su opcionalne - bez njih racuna sve.")
+def dohvati_statistiku(
+    od: str | None = Query(None, description="Pocetni datum, npr '2026-10-01', granica je ukljucena"),
+    do: str | None = Query(None, description="Zavrsni datum, npr '2026-10-31', granica je ukljucena"),
+):
+    datumi = set()
+    broj_vjezbi = 0
+    ukupno_serija = 0
+    serije_po_skupini = {}
 
-        
+    for stavka in TRENINZI:
+        if od is not None and stavka["datum"] < od:
+            continue
+        if do is not None and stavka["datum"] > do:
+            continue
+
+        datumi.add(stavka["datum"])
+        broj_vjezbi += 1
+        ukupno_serija += stavka["serije"]
+
+        skupina = stavka["skupina"]
+        serije_po_skupini[skupina] = serije_po_skupini.get(skupina, 0) + stavka["serije"]
+
+    return {
+        "broj_odlazaka": len(datumi),
+        "broj_vjezbi": broj_vjezbi,
+        "ukupno_serija": ukupno_serija,
+        "serije_po_skupini": serije_po_skupini,
+    }
+       
