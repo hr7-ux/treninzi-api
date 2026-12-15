@@ -34,7 +34,8 @@ TRENINZI = [
 
 
 
-@app.get("/treninzi/{id}")
+@app.get("/treninzi/{id}", operation_id="dohvati_trening",
+    summary="Dohvati jedan trening po njegovom id-u",)
 def dohvati_jedan(id: int):
     for trening in TRENINZI:
         if trening["id"]==id:
@@ -42,13 +43,22 @@ def dohvati_jedan(id: int):
     raise HTTPException(status_code=404, detail="Trening ne postoji")
 
 @app.get("/treninzi")
-def dohvati_treninge(vjezba:str|None=None):
-    if vjezba is None:
-        return TRENINZI
-    rezultat=[]
+def dohvati_treninge(vjezba:str|None=None,
+                     skupina:str|None=None,
+                     od:str|None=None,
+                     do:str|None=None,):
+
+    rezultat = []
     for stavka in TRENINZI:
-        if stavka["vjezba"]==vjezba:
-            rezultat.append(stavka)
+       if vjezba is not None and stavka["vjezba"] != vjezba:
+          continue
+       if skupina is not None and stavka["skupina"] != skupina:
+          continue
+       if od is not None and stavka["datum"]<od:
+          continue
+       if do is not None and stavka["datum"]>do:
+          continue
+       rezultat.append(stavka)
     return rezultat
 
         
